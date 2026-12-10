@@ -1,3 +1,5 @@
+> OrçaPro SINAPI e Infraestrutura — 10/12/2026: [alíquotas e redutor publicados em desenvolvimento e produção](56-aliquotas-publicadas-20261210.md). Registro documental; não dispara implantação nem sincroniza código pendente.
+
 > Gestão Contratual em 21/11/2026: consulte a [sincronização do código publicado, sem implantação](54-sincronizacao-gestao-producao-20261121.md) e o [estado funcional dos ambientes](53-gestao-contratual-publicado-20261121.md). Para os demais produtos, permanece a referência do [estado consolidado de 15/11/2026](46-estado-consolidado-programas-20261115.md). Os documentos anteriores conservam o histórico das entregas.
 
 # Documentação do Gestão de Prédios

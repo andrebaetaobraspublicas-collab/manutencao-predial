@@ -1,5 +1,7 @@
 > Gestão Contratual em 21/11/2026: consulte a [sincronização do código publicado, sem implantação](54-sincronizacao-gestao-producao-20261121.md) e o [estado funcional dos ambientes](53-gestao-contratual-publicado-20261121.md). Para os demais produtos, permanece a referência do [estado consolidado de 15/11/2026](46-estado-consolidado-programas-20261115.md). Os documentos anteriores conservam o histórico das entregas.
 
+> OrçaPro SINAPI — 11/12/2026 · [Árvores de novembro de 2026 em desenvolvimento e produção](58-sinapi-arvores-novembro-2026.md).
+
 # Documentação do Gestão de Prédios
 
 Gestão Contratual: [preparação do pacote reproduzível, sem implantação — 21/11/2026](55-gestao-pacote-reproduzivel-20261121.md). A preparação no GitHub não modifica o estado publicado dos ambientes.

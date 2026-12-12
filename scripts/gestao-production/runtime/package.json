@@ -1,5 +1,5 @@
 {
-  "name": "orcapro-gestao-contratual-production",
+  "name": "orcapro-private-runtime-2",
   "version": "1.0.0",
   "scripts": {
     "start": "node main.js"
@@ -26,11 +26,11 @@
     "cookie-parser": "1.4.7",
     "dotenv": "17.4.2",
     "helmet": "8.1.0",
-    "iconv-lite": "^0.7.3",
+    "iconv-lite": "0.7.3",
     "mariadb": "3.5.4",
     "mime-types": "3.0.1",
     "multer": "2.5.0",
-    "nodemailer": "^10.3.1",
+    "nodemailer": "10.5.0",
     "passport": "0.7.0",
     "passport-jwt": "4.0.1",
     "pdf-parse": "2.4.5",
@@ -43,5 +43,14 @@
     "swagger-ui-dist": "5.32.11",
     "unzipper": "0.12.5"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "qs": "6.17.2",
+    "mariadb": "$mariadb",
+    "multer": "$multer",
+    "js-yaml@^5": "5.4.2",
+    "@nestjs/swagger@11.4.7": {
+      "js-yaml": "5.4.2"
+    }
+  }
 }

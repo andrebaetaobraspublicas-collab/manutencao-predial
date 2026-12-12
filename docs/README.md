@@ -6,6 +6,10 @@ Gestão Contratual: [preparação do pacote reproduzível, sem implantação —
 
 Este diretório é a fonte de verdade funcional e técnica do produto. Atualize os documentos no mesmo pull request que alterar regras de negócio, integrações, modelo de dados ou arquitetura.
 
+## Manutenção de produção
+
+- [11/12/2026 — Segurança do OrçaPro SINAPI, Infraestrutura e Gestão Contratual](59-seguranca-producao-20261211.md)
+
 ## Ordem recomendada de leitura
 
 1. [Especificação do produto](00-especificacao-do-produto.md)

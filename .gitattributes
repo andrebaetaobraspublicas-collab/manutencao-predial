@@ -5,3 +5,5 @@ legacy/infraestrutura-1.8.3/original.html -diff
 apps/infraestrutura/src/modules/** -text
 apps/api/src/modules/infraestrutura/assets/** -text
 apps/api/infraestrutura-migrations/** text eol=lf
+scripts/gestao-production/runtime/package-lock.json text eol=lf
+scripts/orcapro-production/runtime/package-lock.json text eol=lf

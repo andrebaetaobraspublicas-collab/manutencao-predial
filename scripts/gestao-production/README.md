@@ -6,7 +6,7 @@ Esta receita **não implanta**, não abre conexão com banco, não inicia a API 
 
 Use um checkout isolado do commit a reproduzir, nunca a pasta de trabalho com alterações pendentes. Node **22.23.5**, igual ao runtime auditado. Instale a ferramenta de compilação pelo `package-lock.json` da raiz com `npm ci --ignore-scripts`. Não copiar `.env`, anexos, dumps nem configuração da hospedagem para o checkout.
 
-O `runtime/package-lock.json` é a cópia integral do lock auditado em produção em 21/11/2026, sem credenciais. Fixa inclusive Nodemailer 10.5.0 e as versões transitivas instaladas. Está separado do lock do monorepo: não se removem overrides nem se alteram bibliotecas dos outros produtos. É uma referência de reprodução, não uma declaração de que todas as bibliotecas são as versões mais recentes. Atualizações de dependências exigem revisão própria.
+O `runtime/package-lock.json` é a cópia integral do lock da revisão de produção security-20261211-r1 de 11/12/2026, sem credenciais. Fixa inclusive Nodemailer 10.5.0 e as versões transitivas instaladas. Está separado do lock do monorepo: não se removem overrides nem se alteram bibliotecas dos outros produtos. É uma referência de reprodução, não uma declaração de que todas as bibliotecas são as versões mais recentes. Atualizações de dependências exigem revisão própria.
 
 ```sh
 # Dentro do checkout isolado, usando Node 22.23.5.

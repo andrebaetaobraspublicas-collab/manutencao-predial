@@ -1,10 +1,10 @@
 {
   "observedAt": "2026-11-21",
   "sourceCommit": "e02f725ddf2459461f4dc03cfc7e4ea2180fe5b2",
-  "apiRelease": "gestao-source-prices-production-20261121",
+  "apiRelease": "security-20261211-r1",
   "webRelease": "gestao-manual-corrections-production-20261121",
   "nodeVersion": "22.23.5",
-  "runtimeLockSha256": "46431083dce64fb14db24b6ab67d20fa094e737bd2865d867d56f627b51ad4e4",
+  "runtimeLockSha256": "fa6b67efdc1fd33d5ed0323f193d2e43c6c8b93de38e3cf42be9690daffa46e3",
   "adminDifference": "Four production modules used a fixed private email AND configured user IDs. Repository requires GESTAO_ADMIN_EMAIL AND GESTAO_ADMIN_USER_IDS. No personal identity is embedded here.",
   "schema": {
     "tables": 115,
@@ -54,5 +54,6 @@
     "modules/contract-management/contract.guard.js": "b4b6e6ffc63a1f2c25c51d1e20e460f0c87803d22ffb5e3f27b622eb5d980ab6",
     "modules/contract-management/contract.module.js": "16b87f66acdb6278fb7be0c06b9700a113dc6b916acbdebe0bc69ac81fcc2891",
     "modules/contract-management/contract.service.js": "1d9276d2fcb6bc94160be89d40b85affb3fda6bb9898e2cc442f6bfe81f07b62"
-  }
+  },
+  "runtimeObservedAt": "2026-12-11"
 }

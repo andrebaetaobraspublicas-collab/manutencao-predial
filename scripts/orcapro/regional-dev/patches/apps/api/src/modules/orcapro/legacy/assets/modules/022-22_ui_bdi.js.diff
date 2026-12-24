@@ -1,0 +1,74 @@
+--- a/apps/api/src/modules/orcapro/legacy/assets/modules/022-22_ui_bdi.js
++++ b/apps/api/src/modules/orcapro/legacy/assets/modules/022-22_ui_bdi.js
+@@ -31,12 +31,32 @@
+   /* ---------- estado salvo no projeto ---------- */
+   W.defaultsFor = (tot) => {
+     const c = { v: 1, mode: 'param', tab: { param: 'res', exato: 'res', simples: 'aliq' }, open: {}, cmp: { A: null, B: null }, simplesAplicado: null,
+-      applied: {}, round: 'r2', param: BD.paramDefaults(), exato: BD.exatoDefaults(), simples: BD.simplesDefaults() };
++      applied: {}, round: 'r2', param: BD.paramDefaults(A.pj?.iva?.year), exato: BD.exatoDefaults(A.pj?.iva?.year), simples: BD.simplesDefaults(A.pj?.iva?.year) };
+     if (tot && tot.price > 0) c.param.valorContrato = c.exato.valorContrato = Math.round(tot.price) / 100;
+     if (tot && tot.direct > 0) c.simples.custoDireto = Math.round(tot.direct) / 100;
+     return c;
+   };
+-  W.cfg = () => { const pj = A.pj; if (!pj.bdiCfg || pj.bdiCfg.v !== 1) pj.bdiCfg = W.defaultsFor(UI.model().tot); return pj.bdiCfg; };
++
++  // BDI_SAVED_DEFAULTS_30: upgrade recognized former defaults once, not applied prices.
++  W.upgradeTaxDefaults = c => {
++    if(c.taxDefaultsRevision === 30)return c;
++    const s=c.simples,e=c.exato;
++    if(s&&!s.taxUserFields?.cbsCheia&&!s.taxUserFields?.ibsCheio&&
++      [[.088,.177],[.113,.187],[.105,.187],[.105,.177]].some(([a,b])=>Math.abs(s.cbsCheia-a)<1e-12&&Math.abs(s.ibsCheio-b)<1e-12)){
++      s.cbsCheia=.105;s.ibsCheio=.195;s.cbsAnoDireta=false;
++      if(s.taxDefaults2027)Object.assign(s.taxDefaults2027,{cbsCheia:.105,baselineCbs:.105});
++    }
++    if(e&&!e.taxUserFields?.ivaCheia){
++      const y=Number(e.ano),i=y-2027;
++      const old=[[.088,.088,.1057,.1234,.1411,.1588,.265],[.113,.113,.1317,.1504,.1691,.1878,.30],[.106,.113,.1317,.1504,.1691,.1878,.30]];
++      if(i>=0&&old.some(a=>Math.abs(e.ivaCheia-a[Math.min(i,6)])<1e-12)){
++        const previous=e.ivaCheia,next=BD.exatoDefaults(y).ivaCheia;e.ivaCheia=next;
++        for(const row of e.rows||[])if(Math.abs(row.iva-previous)<1e-12)row.iva=next;
++      }
++    }
++    c.taxDefaultsRevision=30;return c;
++  };
++  W.cfg = () => { const pj = A.pj; if (!pj.bdiCfg || pj.bdiCfg.v !== 1) pj.bdiCfg = W.defaultsFor(UI.model().tot); return W.upgradeTaxDefaults(pj.bdiCfg); };
+   W.calc = () => { const c = W.cfg(); return W.M[c.mode].calc(c); };
+   W.valorAplicado = (c, bdi) => (c.round === 'full' ? bdi : Math.round(bdi * 10000) / 10000);
+
+@@ -135,13 +155,14 @@
+   /* ---------- eventos comuns ---------- */
+   UI.inp.bdiIn = (el) => {
+     const c = W.cfg(), m = el.dataset.m, k = el.dataset.k, t = el.dataset.t; const st = c[m];
++    BD.taxEdited(st, k);
+     st[k] = t === 'txt' ? el.value : W.PARSE[m][t](el.value);
+     if (t === 'pct') { const r = UI.$(`input.rng[data-m="${m}"][data-k="${k}"]`); if (r) r.value = Math.min(+r.max, Math.max(0, st[k] * 100)); }
+     if (W.M[m].onInput && W.M[m].onInput(c, k)) { UI.later('bdiFull', () => UI.render(), 250); return; }
+     soon();
+   };
+   UI.inp.bdiRng = (el) => {
+-    const c = W.cfg(), m = el.dataset.m, k = el.dataset.k; c[m][k] = parseFloat(el.value) / 100;
++    const c = W.cfg(), m = el.dataset.m, k = el.dataset.k; BD.taxEdited(c[m], k); c[m][k] = parseFloat(el.value) / 100;
+     const t = UI.$(`[data-fk="b-${m}-${k}"]`); if (t) t.value = PE(c[m][k]);
+     if (W.M[m].onInput) W.M[m].onInput(c, k); now();
+   };
+@@ -151,6 +172,7 @@
+     const c = W.cfg(), m = el.dataset.m, k = el.dataset.k; const st = c[m]; let v = el.value;
+     if (['ano', 'anoOrigem', 'usarBdiOriginal'].includes(k)) v = v === '' ? '' : Number(v);
+     if (k === 'cprbOpt') v = v === 'sim';
++    if (k === 'ano') Object.assign(st, BD.taxYear(st, v));
+     st[k] = v; if (W.M[m].onSelect) W.M[m].onSelect(c, k);
+     UI.saveSoon(); UI.render();
+   };
+@@ -162,9 +184,9 @@
+   UI.act.bdiReset = () => {
+     const c = W.cfg(); if (!confirm(`Restaurar os valores iniciais do método ${W.LABEL[c.mode]}?`)) return;
+     const m = UI.model();
+-    if (c.mode === 'param') { c.param = BD.paramDefaults(); if (m.tot.price > 0) c.param.valorContrato = Math.round(m.tot.price) / 100; c.cmp = { A: null, B: null }; }
+-    else if (c.mode === 'exato') { c.exato = BD.exatoDefaults(); if (m.tot.price > 0) c.exato.valorContrato = Math.round(m.tot.price) / 100; }
+-    else { c.simples = BD.simplesDefaults(); if (m.tot.direct > 0) c.simples.custoDireto = Math.round(m.tot.direct) / 100; }
++    if (c.mode === 'param') { c.param = BD.paramDefaults(c.param.ano); if (m.tot.price > 0) c.param.valorContrato = Math.round(m.tot.price) / 100; c.cmp = { A: null, B: null }; }
++    else if (c.mode === 'exato') { c.exato = BD.exatoDefaults(c.exato.ano); if (m.tot.price > 0) c.exato.valorContrato = Math.round(m.tot.price) / 100; }
++    else { c.simples = BD.simplesDefaults(c.simples.ano); if (m.tot.direct > 0) c.simples.custoDireto = Math.round(m.tot.direct) / 100; }
+     UI.saveSoon(); UI.render(); UI.toast('Valores padrão restaurados.');
+   };
+   /* aplicar ao orçamento */

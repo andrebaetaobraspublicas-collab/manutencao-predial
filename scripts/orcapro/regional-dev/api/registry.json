@@ -1,0 +1,77 @@
+{
+  "SE": {
+    "name": "ORSE/SE",
+    "prefix": "ORSE2610",
+    "ref": "10/2026",
+    "regimes": [
+      "SD"
+    ],
+    "file": "orse2610-4e123a301ca8.bin",
+    "sha": "4e123a301ca8f7776eff5433a266ca7dba55a519e1c775d3ccd5ba359255e62b",
+    "inputs": 14556,
+    "comps": 18434
+  },
+  "RJ": {
+    "name": "EMOP/RJ",
+    "prefix": "EMOP2611",
+    "ref": "11/2026",
+    "regimes": [
+      "SD",
+      "CD"
+    ],
+    "file": "emop2611-dc0e694f4e27.bin",
+    "sha": "dc0e694f4e275447e1b1106062c7d66f199b14def962ae0bd4f142467795f2d6",
+    "inputs": 5126,
+    "comps": 11133
+  },
+  "MG": {
+    "name": "SICOR/MG",
+    "prefix": "SICOR2607",
+    "ref": "07/2026 · Região Central",
+    "regimes": [
+      "SD",
+      "CD"
+    ],
+    "file": "sicor2607-86c22603fee9.bin",
+    "sha": "86c22603fee9d073890df77ed6b2eb03bf0abb2ff82d0644342d3d3db16ba7ec",
+    "inputs": 3928,
+    "comps": 7089
+  },
+  "GO": {
+    "name": "GOINFRA/GO",
+    "prefix": "GOINFRA2608",
+    "ref": "08/2026 · Obras Civis",
+    "regimes": [
+      "SD",
+      "CD"
+    ],
+    "file": "goinfra2608-c0e1828f0220.bin",
+    "sha": "c0e1828f02200a4206274383266a08c5bb622225bab85f9731545d3d8b24df7d",
+    "inputs": 1863,
+    "comps": 1955
+  },
+  "ES": {
+    "name": "DER/ES",
+    "prefix": "DER2609",
+    "ref": "09/2026 · Edificações",
+    "regimes": [
+      "SD"
+    ],
+    "file": "der2609-92eb5a063c51.bin",
+    "sha": "92eb5a063c51f5e684e4e586134da5bc462180868f6549261f70154fb2d6dfad",
+    "inputs": 1267,
+    "comps": 1362
+  },
+  "CE": {
+    "name": "SEINFRA/CE",
+    "file": "seinfra-028-103f655403c2.bin",
+    "sha": "103f655403c267f636df9557e2961ef2508e10c0c3ac5fada12627b4449be0a5",
+    "inputs": 11828,
+    "comps": 4440,
+    "ref": "028 / 028.1",
+    "regimes": [
+      "SD",
+      "CD"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+--- a/apps/api/src/modules/orcapro/legacy/assets/fiscal-self-tests.js
++++ b/apps/api/src/modules/orcapro/legacy/assets/fiscal-self-tests.js
+@@ -58,7 +58,7 @@
+   add('catálogo sob demanda: registros carregados consistentes',()=>{yes(db.ins.size>=A.base.raw.ins.c.length);yes(db.comp.size>=A.base.raw.comp.c.length);for(const code of A.base.raw.ins.c)yes(db.ins.has(String(code)),'Insumo ausente: '+code);return db.ins.size+' insumos e '+db.comp.size+' composições carregados; não é exigida igualdade com os 4.876 insumos da matriz histórica';});
+   add('decisão tributária para cada insumo carregado',()=>{for(const code of db.ins.keys()){const r=M.anexoInsumo(code,c);yes([0,.4,1].includes(r.fator));yes(typeof r.motivo==='string'&&r.motivo.length>0);}});
+   add('doze exercícios de 2026 a 2037',()=>{eq(M.ANOS.length,12);M.ANOS.forEach((y,i)=>eq(y,2026+i));});
+-  add('novos padrões CBS/IBS e IVA de 30% em 2033',()=>{const cbs=[.9,11.2,11.2,11.3,11.3,11.3,11.3,11.3,11.3,11.3,11.3,11.3],ibs=[.1,.1,.1,1.87,3.74,5.61,7.48,18.7,18.7,18.7,18.7,18.7];M.ANOS.forEach((y,i)=>{eq(c.cbs[i],cbs[i]);eq(c.ibs[i],ibs[i]);});eq(av(oc('material')).credito,30);});
++  add('novos padrões CBS/IBS e IVA de 30% em 2033',()=>{const cbs=[0.9,10.4,10.4,10.5,10.5,10.5,10.5,10.5,10.5,10.5,10.5,10.5],ibs=[0.1,0.1,0.1,1.95,3.9,5.85,7.8,19.5,19.5,19.5,19.5,19.5];M.ANOS.forEach((y,i)=>{eq(c.cbs[i],cbs[i]);eq(c.ibs[i],ibs[i]);});eq(av(oc('material')).credito,30);});
+   add('transição protegida mesmo após importação divergente',()=>{const f=clone(c);f.resid.fill(0);const z=M.validarCfg(f,db.uf);M.ANOS.forEach((y,i)=>eq(M.remanescente(z,y),[1,1,1,.9,.8,.7,.6,0,0,0,0,0][i]));});
+   add('CBS diesel B15 = 85% × 0,3515 + 15% × 0,1480',()=>eq(M.taxasCombustivel(c,'diesel',2027,6.47).cbs,.320975));
+   add('CBS específica dos demais combustíveis',()=>{for(const [k,v]of [['gasolina',.7925],['etanol',.1922],['etanolAnidro',.1922],['biodiesel',.148],['glp',.1677],['querosene',.0712],['oleocombustivel',.3403]])eq(M.taxasCombustivel(c,k,2027,10).cbs,v);});
+@@ -68,7 +68,8 @@
+   add('salários e juros sem créditos',()=>{for(const p of ['maoObra','juros'])for(const y of M.ANOS)eq(av(oc(p),y).credito,0);});
+   add('Anexos IX/XIII aplicados uma única vez',()=>{for(const [annex,factor]of [['IX',.4],['XIII',0]]){const f=clone(c);f.regimeInsumo['SELFTEST-SINAPI']=annex;const r=av(oc('material'),2033,f);eq(r.baseLegal,100);eq(r.baseCreditavel,100*factor);eq(r.credito,30*factor);}});
+   add('parametrizações próprias e zero manual preservados',()=>{const f=clone(c);f.cbs[4]=15;f.combustiveis.diesel.anos[4]={ibs:0,cbs:0};const before=JSON.stringify(f),z=M.validarCfg(f,db.uf);eq(z.cbs[4],15);eq(M.taxasCombustivel(z,'diesel',2030,6.47).cbs,0);yes(JSON.stringify(f)===before);});
+-  add('BDI: padrões das três modalidades usam redutor de 44,2%',()=>{eq(O.bdi.exatoDefaults().redutorGov,.442);eq(O.bdi.simplesDefaults().redutorGov,.442);eq(O.bdi.paramDefaults().redutor,.442);});
++  add('BDI: redutor padrão 39,7% somente em 2027',()=>{eq(O.bdi.exatoDefaults(2027).redutorGov,.397);eq(O.bdi.simplesDefaults(2027).redutorGov,.397);eq(O.bdi.paramDefaults(2027).redutor,.397);eq(O.bdi.simplesDefaults(2026).redutorGov,.442);});
++  add('CBS 2027 antes dos créditos: quatro hipóteses de redução',()=>{const cbs=O.bdi.simplesCron(2027).cbs;for(const [s,g,result] of [[0,0,.104],[.5,0,.052],[0,.397,.062712],[.5,.397,.031356]]){const p=O.bdi.paramDefaults(2027);p.f=s;p.redutor=g;const r=O.bdi.paramCompute(p).res;eq(cbs*r.fatorEfetivo,result,1e-12);} });
+   add('BDI: IVA anual acompanha CBS/IBS padrão',()=>{for(const y of M.ANOS){const p=O.bdi.exatoDefaults();p.ano=y;O.bdi.exatoAno(p);eq(p.ivaCheia,(c.cbs[y-2026]+c.ibs[y-2026])/100);}});
+   add('orçamento: serviços = insumos = IBS + CBS em centavos',()=>{const b=T.budget(model),sum=map=>[...map.values()].reduce((n,x)=>n+x.creditCents,0);eq(sum(b.byService),b.total.creditCents,0);eq(sum(b.byABC),b.total.creditCents,0);eq(b.total.creditCents,b.total.ibsCents+b.total.cbsCents,0);},true);
+   add('orçamento: conciliação da série anual de créditos',()=>{for(const y of M.ANOS){const b=T.year(model,y);eq(b.total.creditCents,b.total.ibsCents+b.total.cbsCents,0);yes(b.total.creditCents>=0);}},true);

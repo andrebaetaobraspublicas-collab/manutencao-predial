@@ -1,0 +1,115 @@
+{
+  "sourceSha256": "b0144a95f4ddd1c900196fa5aff41d085e854d3f9d833a2d565b4429f0c68a15",
+  "bridgeSha256": "6f17aeb740c8eccc6412d1d9c2095ff08acd62517a068b52b93664dbed60fa7a",
+  "editorSha256": "c947ef1a571acffd9c0fbfb0296eea83a0a79d7f5b515966fcba406ad578aecc",
+  "sourceVersion": "1.8.3",
+  "apiBase": "https://api.gestaodepredios.com.br/api/v1",
+  "referenceReviewSha256": "db38f972ffe2b8a013c5326bf627833f6c9e0afbc0eb7ccd661f8e0314d60242",
+  "inputPricesSha256": "f8c60e481346e95607098fd389e2cc16a334c35b855ce22a824bfd87e1e9f51a",
+  "inputPricesUiSha256": "0278e0eacc25eb632a05ba4f3d5960caae7d0eb86398f4ca7c415cdf3ef965a9",
+  "transferegovFrontsSha256": "c06d8bb4e8961e7649c1351fb0c3001a04f0147c2d05e19d6ba860ac85176679",
+  "transferegovCompatibilitySha256": "a901d38133f05492892f0ac03e9ad507ad81bac624deafae1d38e1d198f35965",
+  "transferegovEventogramSha256": "bad37648695b4154b36a122b3b9e4c3143338e3cadacb2a2a09a20d46ed114b5",
+  "transferegovPleVersion": "transferegov-ple-2026.1",
+  "transferegovPleSha256": "b3ecd93c872a5ca9a00fc20d2f3f576ecfa1276b2e5879981d0cf9a8bc58754c",
+  "transferegovBmVersion": "transferegov-bm-2026.1",
+  "transferegovBmSha256": "87ce6ef43836b258a77617e163c45c29c05d6d2b2c7652d0e8ec2d3ffb604c3d",
+  "transferegovBmUiSha256": "cd56605c15455224092b731ffbe9f37cdb0580b23d229f81d054a74ecb1ac562",
+  "riskUiSha256": "6b8c882c28e57c53cfd47deda15ccf0932922d61e913812b8f7cf0fd099ed3ae",
+  "riskCssSha256": "f75b80e951be8d32411b48891d165080d9c70699b56bef7772ecfb31baa9d458",
+  "riskEngineVersion": "orcapro-risk-1.0.0",
+  "manualVersion": "1.1.6",
+  "manualReviewedAt": "2026-10-28",
+  "manualContentSha256": "a45430bd529947c9028ace185e6c804bb096f1cb400d4a5e316b4d71782e1eb9",
+  "manualUiSha256": "e536f02b4d75154b9344be0c69391769b232d5c05b95d1c34518f28d2e39012c",
+  "manualCssSha256": "e762d163c09cbbe18152feb7003de27e441d8217cee32f76eb00049c5bbfad37",
+  "catalog": "authenticated sparse project closure + lazy bundles",
+  "catalogNovemberSha256": "7ab8879e862bdb2cfee5fd1bfe24c31b3af11e16bebb81c853fcd72784ec670a",
+  "seinfraCE028": {
+    "catalog": "seinfra-028-103f655403c2.bin",
+    "sha256": "103f655403c267f636df9557e2961ef2508e10c0c3ac5fada12627b4449be0a5",
+    "source": "cac5967569afb20a2d406a76cdc0ba938cf943b19566675e337739dc255a0547",
+    "calculator": "5960791978de4002566ebe8614a5310020b065400666b0457d73447d859d9865",
+    "detailUI": "ad4edf5a40926bcaf96cf72206a8d95e65317ce236e62522b98c7628baa5bbe3"
+  },
+  "regional": {
+    "calculator": "a975622583381541e0f17da59b2e591cb7f415b6c302e1637ad574774a9970fe",
+    "ui": "4360a50fcc82ded581f7db1ff890e98db953cd9b0898aebfdcc2b52996b3e294",
+    "catalogues": {
+      "SE": {
+        "name": "ORSE/SE",
+        "prefix": "ORSE2610",
+        "ref": "10/2026",
+        "regimes": [
+          "SD"
+        ],
+        "file": "orse2610-4e123a301ca8.bin",
+        "sha": "4e123a301ca8f7776eff5433a266ca7dba55a519e1c775d3ccd5ba359255e62b",
+        "inputs": 14556,
+        "comps": 18434
+      },
+      "RJ": {
+        "name": "EMOP/RJ",
+        "prefix": "EMOP2611",
+        "ref": "11/2026",
+        "regimes": [
+          "SD",
+          "CD"
+        ],
+        "file": "emop2611-dc0e694f4e27.bin",
+        "sha": "dc0e694f4e275447e1b1106062c7d66f199b14def962ae0bd4f142467795f2d6",
+        "inputs": 5126,
+        "comps": 11133
+      },
+      "MG": {
+        "name": "SICOR/MG",
+        "prefix": "SICOR2607",
+        "ref": "07/2026 · Região Central",
+        "regimes": [
+          "SD",
+          "CD"
+        ],
+        "file": "sicor2607-86c22603fee9.bin",
+        "sha": "86c22603fee9d073890df77ed6b2eb03bf0abb2ff82d0644342d3d3db16ba7ec",
+        "inputs": 3928,
+        "comps": 7089
+      },
+      "GO": {
+        "name": "GOINFRA/GO",
+        "prefix": "GOINFRA2608",
+        "ref": "08/2026 · Obras Civis",
+        "regimes": [
+          "SD",
+          "CD"
+        ],
+        "file": "goinfra2608-c0e1828f0220.bin",
+        "sha": "c0e1828f02200a4206274383266a08c5bb622225bab85f9731545d3d8b24df7d",
+        "inputs": 1863,
+        "comps": 1955
+      },
+      "ES": {
+        "name": "DER/ES",
+        "prefix": "DER2609",
+        "ref": "09/2026 · Edificações",
+        "regimes": [
+          "SD"
+        ],
+        "file": "der2609-92eb5a063c51.bin",
+        "sha": "92eb5a063c51f5e684e4e586134da5bc462180868f6549261f70154fb2d6dfad",
+        "inputs": 1267,
+        "comps": 1362
+      }
+    }
+  },
+  "ownEditor": {
+    "editor.js": "02628215f9fdc5b7ee7a898ad1b96cb0c576656e9ec0075a75d7fd77b6c1879c",
+    "save.js": "d3a8e9ef531656e1ac6db35d3af3175bacaf1e377052e85988a44f47599435b9",
+    "search.js": "b148b599bd59882c66156411e9d1d082283f92f54a4fa248bbd0139e3254e9a0"
+  },
+  "regionalManager": {
+    "version": 2,
+    "path": "/orcapro-legacy/regionais/",
+    "api": "/orcapro/regional"
+  },
+  "manualRegional": "1.2.0"
+}

@@ -1,0 +1,43 @@
+{
+  "patches/apps/web/public/orcapro-legacy/editor.html.diff": {
+    "13": " ",
+    "67": " ",
+    "108": " ",
+    "112": " ",
+    "197": " ",
+    "237": " ",
+    "383": " ",
+    "411": " ",
+    "416": " ",
+    "470": " ",
+    "471": " ",
+    "719": " ",
+    "885": " "
+  },
+  "patches/apps/api/src/modules/orcapro/legacy/assets/modules/021-21_bdi_core.js.diff": {
+    "46": " ",
+    "87": " ",
+    "91": " ",
+    "176": " "
+  },
+  "patches/apps/api/src/modules/orcapro/legacy/assets/modules/022-22_ui_bdi.js.diff": {
+    "36": " "
+  },
+  "patches/apps/api/src/modules/orcapro/legacy/assets/modules/027-28_abc_ui.js.diff": {
+    "48": " ",
+    "49": " "
+  },
+  "patches/apps/api/src/modules/orcapro/legacy/assets/modules/029-30_iva_ui.js.diff": {
+    "5": " ",
+    "10": " ",
+    "31": " ",
+    "32": " "
+  },
+  "editor/regional.js": {
+    "6": "    ",
+    "3029": " "
+  },
+  "api/assets/modules/041-40_seinfra028-reg-460aaae186df.js": {
+    "6": "    "
+  }
+}

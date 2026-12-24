@@ -1,0 +1,35 @@
+--- a/apps/api/src/modules/orcapro/legacy/assets/modules/029-30_iva_ui.js
++++ b/apps/api/src/modules/orcapro/legacy/assets/modules/029-30_iva_ui.js
+@@ -53,7 +53,7 @@
+ function taxSource(id){const f=M.matrizTributaria.fontes[id];if(!f)return '';const href=/^https?:\/\//.test(f.url||'')?` <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">Consultar fonte</a>`:'';return `<span><b>${esc(f.titulo)}</b> — ${esc(f.dispositivo)}${f.paginas?.length?' · coletânea, p. '+f.paginas.join(', '):''}${f.origem==='coletanea'?' · reprodução documental fornecida':''}.${href}</span>`;}
+ function taxEvidence(a,open=false){if(!a?.regra)return '';const r=a.regra,quant=a.tipo==='ADREM';return `<details class="tax-evidence" ${open?'open':''}><summary>${esc(a.tipo)} ${quant?dec(a.adRem)+' R$/un':pc(a.cargaEfetivaPct)} · ${esc(r.nome)}</summary><div class="tax-evidence-body"><p><span class="badge">${esc(taxLabels[r.criterio]||r.criterio)}</span> ${r.projecao?'<span class="badge">Projeção de referência</span>':''}</p><p><b>Família:</b> ${esc(r.familiaNome)}${r.ncmIndicativa?'<br><b>NCM indicativa:</b> '+esc(r.ncmIndicativa)+' — enquadramento por descrição, não nota fiscal.':''}</p>${quant?'':`<p><b>Alíquota nominal / referência:</b> ${pc(a.nominalPct)} · <b>Fração tributável:</b> ${pc(a.fracaoBase*100)} · <b>Carga efetiva antes da transição:</b> ${pc(a.cargaEfetivaPct)}</p>`}<p>${esc(r.nota)}</p>${r.condicao?`<p><b>Condição / hipótese:</b> ${esc(r.condicao)}</p>`:''}${r.projecaoNota?`<p>${esc(r.projecaoNota)}</p>`:''}${r.fontes.map(id=>`<p class="small">${taxSource(id)}</p>`).join('')}<p class="small">Regra ${esc(r.id)} · matriz ${esc(M.matrizTributaria.versao)}.</p></div></details>`;}
+
+-function rates(){return sheet('Alíquotas do IVA e transição','Premissa editável de IVA de 30% em 2033 (CBS 11,3% + IBS 18,7%). A transição do ICMS/ISS é fixa e não depende das escolhas tributárias da consulta.',
++function rates(){return sheet('Alíquotas do IVA e transição','Premissa editável de IVA de 30% em 2033 (CBS 10,5% + IBS 19,5%). A transição do ICMS/ISS é fixa e não depende das escolhas tributárias da consulta.',
+  table(['Ano','CBS (%)','IBS (%)','IVA nominal (%)','Redução do ICMS/ISS','Percentual do ICMS/ISS remanescente'],M.ANOS.map((a,i)=>`<tr><td><b>${a}</b></td><td class="num">${input('cbs.'+i,CFG.cbs[i])}</td><td class="num">${input('ibs.'+i,CFG.ibs[i])}</td><td class="num">${pc(CFG.cbs[i]+CFG.ibs[i])}</td><td class="num">${pc(100-M.REMANESCENTE[i])}</td><td class="num"><span class="badge green">${pc(M.REMANESCENTE[i])} · fixo</span></td></tr>`))+
+  `<div class="actions">${btn('Restaurar cenário de IVA de 30%','reset-rates')}</div><div class="notice"><b>Transição constitucional protegida.</b> ICMS/ISS integrais até 2028; reduções de 10%, 20%, 30%, 40% e 100% em 2029, 2030, 2031, 2032 e 2033. O motor aplica o percentual remanescente uma única vez sobre a carga efetiva de referência de cada insumo. A importação de cenários não altera esses percentuais.</div><p class="small">Base: ADCT, arts. 128 e 129, incluídos pela EC 132/2023. As cargas dos combustíveis são calculadas separadamente; alterar o IVA nominal altera sua equivalência, não a carga unitária já simulada.</p>`+csvAdvice());}
+
+@@ -178,7 +178,7 @@
+   case'export-scenario':OP.exp.download('Cenario_IVA_OrcaPlan.json',JSON.stringify(scenario(),null,2),'application/json');break;
+   case'import':{const f=await UI.pickFile('.json,application/json');if(!f)break;if(f.size>10000000)throw new Error('Cenário acima de 10 MB.');const z=JSON.parse((await f.text()).replace(/^\uFEFF/,'')),src=z.cfg||z.parametros||z.project?.iva?.cfg;if(!src)throw new Error('Use um cenário JSON do aplicativo anexo ou um projeto OrçaPlan.');const candidate=M.validarCfg(src,DB.uf,true);if(!confirm('Substituir o cenário tributário deste projeto? Os preços, a UF e o regime previdenciário do orçamento serão mantidos.'))break;const extra=z.orcaplan||z.project?.iva||{};A.pj.iva.cfg=candidate;A.pj.iva.priceMode=extra.priceMode==='budget'?'budget':'source';A.pj.iva.valuation=extra.valuation==='budget'?'budget':'reference';A.pj.iva.terminals=extra.terminals||{};const y=z.st?.ano||z.contexto?.ano||extra.year;if(M.ANOS.includes(+y))A.pj.iva.year=+y;T.invalidate();sync();refresh();toast('Cenário importado; UF, regime e preços do orçamento preservados.');break;}
+   case'reset-all':if(confirm('Restaurar as premissas tributárias? O orçamento não será apagado.')){CFG=p;A.pj.iva.terminals={};changed();}break;
+-  case'reset-rates':CFG.ibs=p.ibs;CFG.cbs=p.cbs;changed();break;case'reset-iss':CFG.iss=p.iss;changed();break;
++  case'reset-rates':CFG.ibs=p.ibs;CFG.cbs=p.cbs;CFG.aliquotasPersonalizadas=false;changed();break;case'reset-iss':CFG.iss=p.iss;changed();break;
+   case'reset-credits':CFG.par=p.par;CFG.fatorAliquota=p.fatorAliquota;CFG.operadorParametrico=false;changed();break;
+   case'reset-annexes':CFG.regimeInsumo={...M.REGIME_PADRAO};changed();break;
+   case'reset-item':{const d=selected();delete CFG.base.porInsumo[d.item.c];changed();break;}
+@@ -203,7 +203,7 @@
+   else if(el.dataset.ivaTerminal)renderTerminal(el.dataset.ivaTerminal);
+  });
+  document.addEventListener('change',ev=>{const el=ev.target;if(!el.closest('.iva-scope'))return;sync();try{
+-  if(el.dataset.ivaPath){let v=el.type==='checkbox'?el.checked:el.type==='number'?(el.value===''?null:Number(el.value)):el.value,p=el.dataset.ivaPath;if(el.type==='number'&&!el.checkValidity())throw new Error('Valor fora dos limites.');if(p==='operadorParametrico')v=v==='true';if(p==='ativo.anoAutomatico'&&!v)CFG.ativo.ano=ST.ano;if(v===null&&!p.startsWith('base.porInsumo')&&!/\.anos\./.test(p))throw new Error('Preencha um número válido ou restaure o padrão.');put(p,v);changed();}
++  if(el.dataset.ivaPath){let v=el.type==='checkbox'?el.checked:el.type==='number'?(el.value===''?null:Number(el.value)):el.value,p=el.dataset.ivaPath;if(el.type==='number'&&!el.checkValidity())throw new Error('Valor fora dos limites.');if(p==='operadorParametrico')v=v==='true';if(p==='ativo.anoAutomatico'&&!v)CFG.ativo.ano=ST.ano;if(v===null&&!p.startsWith('base.porInsumo')&&!/\.anos\./.test(p))throw new Error('Preencha um número válido ou restaure o padrão.');put(p,v);if(/^(cbs|ibs)\./.test(p))CFG.aliquotasPersonalizadas=true;changed();}
+   else if(el.dataset.ivaOption){const k=el.dataset.ivaOption;if(['priceMode','valuation'].includes(k)){A.pj.iva[k]=el.value;T.invalidate();refresh();}}
+   else if(el.dataset.ivaFilter){ST[el.dataset.ivaFilter]=el.type==='checkbox'?el.checked:el.value;ST.page=0;if(el.dataset.ivaFilter==='sort')ST.descending=!['codigo','descricao'].includes(el.value);if(el.dataset.ivaFilter==='tipo'){ST.classe='';ST.grupo='';}if(el.dataset.ivaFilter==='classe'&&el.value){ST.tipo='I';ST.grupo='';}if(el.dataset.ivaFilter==='grupo'&&el.value){ST.tipo='C';ST.classe='';}UI.render();}
+   else if(el.id==='iva-tax-uf-select'){A.pj.uf=el.value;T.invalidate();UI.commit();}
+@@ -252,3 +252,5 @@
+ })(globalThis);
+
+
++
++// SINAPI_TRANSITION_30: CBS 10.5 reference / IBS 19.5 reference.

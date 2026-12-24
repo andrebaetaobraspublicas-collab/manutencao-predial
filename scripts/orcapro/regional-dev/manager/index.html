@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.gestaodepredios.com.br; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; worker-src 'self' blob:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Referências regionais · OrçaPro</title><link rel="stylesheet" href="style.css"><script src="pdf.js" defer></script><script src="admin.js" defer></script></head>
+<body><header><div><strong>Orça<span>PRO</span></strong> <b>Base de dados</b><small>DEV</small><a href="/orcapro/gerenciar/">Voltar ao OrçaPro</a></div></header>
+<main><div class="heading"><div><span class="label">Administração do catálogo</span><h1>Gerenciador de Referências Regionais</h1></div><button id="reload">Atualizar</button></div>
+<div id="notice" role="status" aria-live="polite">Consultando as permissões…</div>
+<div id="private" hidden>
+<nav id="tabs" aria-label="Fonte referencial"></nav>
+<section>
+<div class="heading"><h2 id="title"></h2><span class="pill" id="default"></span></div>
+<p id="guide"></p>
+<form id="upload"><div class="inputs"><label>Competência<input type="month" id="month" required min="2000-01" max="2099-12"></label>
+<label>Revisão<input type="number" id="revision" required min="1" max="999" value="1"></label>
+<label>Comparar com<select id="against"></select></label>
+<label>Arquivos da edição<input type="file" id="files" required multiple></label></div>
+<div class="heading"><span id="selection">Selecione todos os arquivos desta edição de uma vez.</span><button class="primary">Importar e comparar como rascunho</button></div></form>
+<progress id="progress" hidden></progress>
+</section>
+<section><h2>Edições da fonte</h2><p>Publicar permite escolher a edição no catálogo. Tornar padrão define a referência inicial para novas inclusões. Os itens já salvos nos orçamentos mantêm seus valores.</p>
+<div class="scroll"><table><thead><tr><th>Referência</th><th>Situação</th><th>Insumos</th><th>Composições</th><th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="report" hidden><div class="heading"><h2 id="rt"></h2><button id="export">Baixar relatório completo</button></div>
+<p id="description"></p><div class="scroll"><table><thead><tr><th>Cadastro</th><th>Novos</th><th>Alterados</th><th>Retirados</th></tr></thead><tbody id="summary"></tbody></table></div>
+<div id="alerts"></div><div class="heading"><input id="filter" type="search" aria-label="Pesquisar mudanças" placeholder="Código ou descrição"><select id="kind" aria-label="Tipo de alteração"><option value="">Todas as alterações</option><option value="added">Inclusões</option><option value="changed">Alterações</option><option value="removed">Retiradas</option></select><span id="results"></span></div>
+<div class="scroll"><table><thead><tr><th>Tipo</th><th>Mudança</th><th>Código</th><th>Descrição</th><th>SD antes</th><th>SD após</th><th>CD antes</th><th>CD após</th></tr></thead><tbody id="changes"></tbody></table></div>
+<div id="review" hidden><h2>Revisar grupos e perfis de IVA</h2><p>O grupo define onde o serviço aparece na árvore. O perfil orienta a estimativa de crédito do insumo. A indicação “Regra especial” preserva a abertura ou o tratamento específico da fonte.</p>
+<div class="heading"><select id="scope" aria-label="Registros a revisar"><option value="added">Novos cadastros</option><option value="changed">Cadastros alterados</option><option value="saved">Com ajustes</option></select><input type="search" id="lookup" placeholder="Código ou descrição" aria-label="Filtrar revisão"><button id="prev">Anterior</button><span id="range"></span><button id="next">Próxima</button></div>
+<div class="scroll"><table><thead><tr><th>Tipo</th><th>Código</th><th>Descrição</th><th>Grupo ou perfil de IVA</th></tr></thead><tbody id="taxrows"></tbody></table></div><div class="heading"><span id="pending" role="status"></span><button id="apply">Salvar revisão</button></div></div><div id="validate"></div></section>
+<section><details><summary>Histórico de operações</summary><div id="events"></div></details></section>
+</div></main></body></html>

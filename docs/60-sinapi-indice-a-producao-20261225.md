@@ -51,6 +51,8 @@ ALTER TABLE OrcaproInputPrice
 4. Em caso de timeout, bloqueio ou desconexão, confirmar o término da operação e consultar os índices antes de repetir. Não afrouxar bloqueios automaticamente. Se necessário, acionar a hospedagem e restaurar a cópia somente em banco isolado para comparação. Preservar todas as gravações posteriores.
 5. Conferir os cinco índices, restrições, contagens, soma e checksum contra a linha de base da reversão. Testar saúde, prontidão, consulta regional, contagem, projetos de teste e histórico antes de liberar novas importações.
 
-## Pendência no repositório
+## Estado do repositório na intervenção
 
 Na revisão `458201cc`, o [esquema Prisma](../apps/api/prisma/schema.prisma) ainda declara A e não declara B. A alteração em produção foi operacional. Este registro não aplica migration. Antes de sincronizar o esquema, revisar a divergência por ambiente, mapear B pelo nome real e preservar os vínculos. O diff automático ensaiado tentaria criar B novamente e recriar uma chave estrangeira. Não aplicá-lo diretamente nem editar migrations já executadas.
+
+A compatibilização posterior no [modelo de dados](02-modelo-de-dados.md) mapeia B e acrescenta uma migration condicional. O registro no GitHub não significa que a migration tenha sido executada em desenvolvimento ou produção.

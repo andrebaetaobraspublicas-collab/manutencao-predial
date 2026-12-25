@@ -70,6 +70,20 @@ describe('OrçaPro — MySQL, referências e isolamento HTTP', () => {
     return { agent, tenantSlug, userId: response.body.user.userId, tenantId: response.body.user.tenantId };
   }
 
+  it('mantém o índice de cobertura B sem o índice redundante A nos preços SINAPI', async () => {
+    const indexes = await prisma.$queryRaw<Array<{ name: string; field: string }>>`
+      SELECT INDEX_NAME AS name, COLUMN_NAME AS field
+      FROM information_schema.STATISTICS
+      WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'OrcaproInputPrice'
+        AND INDEX_NAME IN ('OrcaproInputPrice_referenceId_uf_regime_idx',
+                           'wdbi_referenceid_uf_regime_amount_0188026d094e')
+      ORDER BY SEQ_IN_INDEX
+    `;
+    expect(indexes).toEqual(['referenceId', 'uf', 'regime', 'amount'].map(field => ({
+      name: 'wdbi_referenceid_uf_regime_amount_0188026d094e', field,
+    })));
+  });
+
   it('mantém login/manutenção e distingue ADMIN SINAPI de OWNER de tenant', async () => {
     const accessA = await a.agent.get('/api/v1/orcapro/access').expect(200);
     const accessB = await b.agent.get('/api/v1/orcapro/access').expect(200);

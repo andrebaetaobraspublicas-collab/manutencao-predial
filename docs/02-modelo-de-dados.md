@@ -612,3 +612,11 @@ Rollback: a migração é aditiva; preservar tabelas, perfis e auditoria. Guarda
 Na instalação `GESTAO_STANDALONE`, identidade e sessões usam o mesmo banco independente dos contratos. A migration `contract-migrations/006_contract_source_identity.sql` acrescenta `GcSourceIdentity`, chave composta `(tenant_id,user_id,product)`, com usuário e tenant da origem. O vínculo é estabelecido após verificar credenciais e assinatura prévia ou no bootstrap explícito do administrador. Não há chave estrangeira entre bancos.
 
 OrçaPro e Infra são fontes de leitura: a Gestão Contratual não aplica suas migrations, não atualiza usuários/senhas/sessões e não grava orçamentos na origem. Cada fotografia comprimida conserva versão/hash. `GcSaasPlan`, `GcBillingAccount` e `GcBillingEvent` da nova produção usam somente o produto, clientes e webhook próprios. O bootstrap exige banco vazio; atualizações posteriores seguem migrations aditivas. Ver ADR 0011 para inicialização, capacidade e rollback sem apagar histórico.
+
+## OrçaPro · preços SINAPI
+
+Em `OrcaproInputPrice`, o índice B cobre `(referenceId, uf, regime, amount)`. O Prisma usa o nome físico `wdbi_referenceid_uf_regime_amount_0188026d094e`. O índice A sobre as três primeiras colunas deixa de ser declarado. A chave primária, a unicidade por referência, insumo, UF e regime e os vínculos permanecem iguais. Não há mudança de dados ou seed.
+
+A migration `20261225150000_orcapro_sinapi_price_index_b` mantém a cadeia histórica. Com apenas B válido, não executa DDL na tabela. Com A e B válidos, remove apenas A. Se B faltar, cria B antes de remover A, quando presente. Uma definição incompatível sob esses nomes ou B ignorado/invisível interrompe a preparação com `ERROR_unexpected_OrcaproInputPrice_index_A_or_B`.
+
+Antes de uma aplicação autorizada, conferir versão do servidor, histórico Prisma, nomes e definições dos índices, inclusive equivalentes sob outros nomes. Verificar backup, espaço, janela e limites para DDL se B precisar ser criado. O DDL pode aguardar bloqueios de metadados e cada etapa é independente. Se houver falha, conferir o estado físico e o registro de migration antes de retomar. Para restaurar A, seguir o [procedimento de reversão](60-sinapi-indice-a-producao-20261225.md) preservando B e registrar a divergência para uma migration posterior. Não editar migrations aplicadas.

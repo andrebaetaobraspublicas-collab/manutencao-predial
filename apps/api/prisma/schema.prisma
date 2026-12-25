@@ -2779,7 +2779,7 @@ model OrcaproInputPrice {
   reference   OrcaproReference   @relation(fields: [referenceId], references: [id], onDelete: Restrict)
   input       OrcaproInput       @relation(fields: [inputId], references: [id], onDelete: Restrict)
   @@unique([referenceId, inputId, uf, regime])
-  @@index([referenceId, uf, regime])
+  @@index([referenceId, uf, regime, amount], map: "wdbi_referenceid_uf_regime_amount_0188026d094e")
 }
 
 model OrcaproComposition {

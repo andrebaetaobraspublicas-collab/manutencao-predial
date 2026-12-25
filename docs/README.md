@@ -47,3 +47,6 @@ As decisões arquiteturais permanentes ficam em [`docs/adr`](adr/).
 - [Modelo de dados central — PNG](assets/modelo-dados-central.png)
 
 Os arquivos-fonte Graphviz estão em [`docs/diagrams`](diagrams/).
+
+
+- [Segurança em produção em 25/12/2026 — atualização de semver, backups e testes](61-seguranca-semver-producao-20261225.md)

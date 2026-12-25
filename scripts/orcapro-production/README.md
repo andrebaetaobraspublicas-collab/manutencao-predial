@@ -1,6 +1,6 @@
 # Dependências das APIs SINAPI e Infra
 
-Referência de 11/12/2026, revisão `security-20261211-r1`. Os dois serviços usam os mesmos pacotes. A preparação muda apenas o nome do pacote raiz para Infra e confere o SHA-256 do lock de cada serviço em JSON com dois espaços e LF final.
+Revisão `security-20261211-r1` com a [correção de 25/12/2026](../../docs/61-seguranca-semver-producao-20261225.md). O `jsonwebtoken` 9.0.3 usa `semver` 7.8.6. Os dois serviços usam os mesmos pacotes. A preparação muda apenas o nome do pacote raiz para Infra e confere o SHA-256 do lock de cada serviço em JSON com dois espaços e LF final.
 
 Em uma cópia local, use uma pasta de saída inexistente fora do repositório. Exemplo para SINAPI (substitua `sinapi` por `infra` para o segundo produto).
 

@@ -6,8 +6,8 @@ import { createHash } from 'node:crypto';
 const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url)));
 const serialize = value => JSON.stringify(value, null, 2) + '\n';
 const hashes = new Map([
-  ['sinapi', '7290a4d6b3649df6325b9131dd51fd7ccf699687f7a66f63747bb522099744b9'],
-  ['infra', '1826897c2707d6b6c4da59dc7e07cbb9ee1b9b26fd8c9819a5821d36ffc51b9f'],
+  ['sinapi', 'b757d693cd9b8c8992f9a2260d3c616fac8fb9f2590be4fcf60378779f740fba'],
+  ['infra', '365000676a88b336935b9fbc23b868d7db0faa513c905b137650c82e95723993'],
 ]);
 
 // Create only dependency manifests. No install, configuration or remote access.

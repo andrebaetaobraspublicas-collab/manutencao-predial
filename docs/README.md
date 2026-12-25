@@ -50,3 +50,4 @@ Os arquivos-fonte Graphviz estão em [`docs/diagrams`](diagrams/).
 
 
 - [Segurança em produção em 25/12/2026 — atualização de semver, backups e testes](61-seguranca-semver-producao-20261225.md)
+- [Correção do fflate no OrçaPro em desenvolvimento e produção | 25/12/2026](62-seguranca-fflate-regionais-20261225.md)
